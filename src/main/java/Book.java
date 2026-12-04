@@ -1,34 +1,53 @@
-public class Book {
-    String title;
-    String author;
-    String isbn;
-    int pages;
-    boolean available;
-    public Book(String title, String author, String isbn, int pages) {
-        this.title = title;
+public class Book extends LibraryItem implements Renewable {
+    private String author;
+    private int pages;
+    private int renewCount = 0;
+
+    public Book(String title, String author, String isbn, int pages){
+        super(isbn,title);
         this.author = author;
-        this.isbn = isbn;
-        this.pages = pages;
-        this.available = true;
+        setPages(pages);
     }
-    public Book(String  title, String author) {
+
+    public Book (String title, String author){
         this(title,author,"UNKNOWN",0);
     }
-    boolean borrow(){
-        if(available){
-            available = false;
-            return true;
-        }
-        return false;
+
+    public String getAuthor(){
+        return this.author;
     }
-    boolean returnBook(){
-        if(available){
+
+    public int getPages(){
+        return this.pages;
+    }
+
+    public String getIsbn(){
+        return this.getId();
+    }
+
+    public void setPages(int pages){
+        if(pages < 0){
+            throw new IllegalArgumentException("pages cannot be negative");
+        }
+        this.pages = pages;
+    }
+
+    @Override
+    public int getLoanPeriodDays() {
+        return 14;
+    }
+
+    @Override
+    public boolean renew() {
+        if(renewCount >= 2){
             return false;
         }
-        available = true;
+        renewCount++;
         return true;
     }
-    void printDetails(){
-        System.out.println("Title: " + this.title + " by " + this.author + " isbn: " + this.isbn + " ( " + this.pages + " pages )");
+
+    @Override
+    public String toString() {
+        return super.toString() + "Book is written by: " + this.getAuthor() + " and has " + this.getPages() + " pages." ;
     }
 }

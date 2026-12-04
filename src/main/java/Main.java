@@ -1,17 +1,27 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
-        Book b1 = new Book("Book 1", "Author 1", "ISBN 1", 122);
-        Book b2 = new Book("Book 2", "Author 2");
-        Book b3 = new Book("Book 3", "Author 3",  "ISBN 3", 205);
-
-        System.out.println("Borrow attempt 1: " + (b1.borrow() ? "success" : "failed, already borrowed"));
-        System.out.println("Borrow attempt 2: " + (b1.borrow() ? "success" : "failed, already borrowed"));
-
-        System.out.println("Return attempt 1: " + (b1.returnBook() ? "success" : "failed, already returned"));
-        System.out.println("Borrow attempt 3: " + (b1.borrow() ? "success" : "failed, already borrowed"));
-
-        b1.printDetails();
-        b2.printDetails();
-        b3.printDetails();
+        List<LibraryItem> catalog = new ArrayList<>();
+        LibraryItem Book1 = new Book("Book1", "Author 1", "ISBN1", 150);
+        LibraryItem EBook1 = new EBook("EBook2", "Author 2", "ISBN2", 150, 100.00, "PDF");
+        LibraryItem DVD1 = new Dvd("DVD1", "DVDid1", 60);
+        catalog.add(Book1);
+        catalog.add(EBook1);
+        catalog.add(DVD1);
+        for (LibraryItem item : catalog) {
+            System.out.println(item.toString());
+            System.out.println(item.getLoanPeriodDays());
+        }
+        for (LibraryItem item : catalog) {
+            if (item instanceof Renewable r) {
+                for (int attempt = 1; attempt <= 3; attempt++) {
+                    System.out.println("Renew " + item.getTitle() + " (attempt " + attempt + "): " + r.renew());
+                }
+            } else {
+                System.out.println(item.getTitle() + " is not renewable");
+            }
+        }
     }
 }
