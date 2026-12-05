@@ -31,7 +31,7 @@ public class Book extends LibraryItem implements Renewable {
 
     @Override
     public int getLoanPeriodDays() {
-        return 21;
+        return 14;
     }
 
     @Override
