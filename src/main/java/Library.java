@@ -14,7 +14,7 @@ public class Library {
     public boolean borrowItem(String id) {
         LibraryItem item = findById(id);
         if (item == null) return false;
-        return item.borrow();
+        return items.get(id).borrow();
     }
 
     public boolean returnItem(String id) {
@@ -24,7 +24,7 @@ public class Library {
     }
 
     public List<LibraryItem> getAvailableItems() {
-        ArrayList<LibraryItem> availableItems = new ArrayList<>();
+        List<LibraryItem> availableItems = new ArrayList<>();
         for (LibraryItem item : items.values()) {
             if (item.isAvailable()) {
                 availableItems.add(item);
