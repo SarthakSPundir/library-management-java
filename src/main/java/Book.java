@@ -10,10 +10,6 @@ public class Book extends LibraryItem implements Renewable {
         setPages(pages);
     }
 
-    public Book(String title, String author) {
-        this(title, author, "UNKNOWN", 0);
-    }
-
     public String getAuthor() {
         return this.author;
     }
