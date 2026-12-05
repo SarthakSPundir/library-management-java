@@ -33,7 +33,7 @@ public abstract class LibraryItem {
         return false;
     }
 
-    public boolean returnBook() {
+    public boolean returnItem() {
         if (available) {
             return false;
         }
