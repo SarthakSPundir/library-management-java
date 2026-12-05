@@ -7,7 +7,7 @@ public abstract class LibraryItem {
     private static int itemCount = 0;
 
     protected LibraryItem(String id, String title) {
-        this.id = id;
+        this.id = Objects.requireNonNull(id, "id must not be null");
         this.title = title;
         this.available = true;
         itemCount++;

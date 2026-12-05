@@ -16,7 +16,6 @@ public class Main {
         LibraryItem Book1 = new Book("Book1", "Author 1", "ISBN1", 150);
         LibraryItem EBook1 = new EBook("EBook2", "Author 2", "ISBN2", 150, 100.00, "PDF");
         LibraryItem DVD1 = new Dvd("DVD1", "DVDid1", 60);
-        catalog.add(Book1);
         catalog.add(EBook1);
         catalog.add(DVD1);
         for (LibraryItem item : catalog) {
