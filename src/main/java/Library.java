@@ -1,7 +1,7 @@
 import java.util.*;
 
 public class Library {
-    private final Map<String, LibraryItem> items = new HashMap<>();
+    private final Map<String, LibraryItem> items = new LinkedHashMap<>();
 
     public boolean addItem(LibraryItem item) {
         return items.putIfAbsent(item.getId(), item) == null;
