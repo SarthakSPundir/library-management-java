@@ -1,8 +1,9 @@
 public class EBook extends Book {
     private double fileSizeMB;
     private String format;
-    public EBook(String title, String author,String isbn, int pages, double fileSizeMB , String format) {
-        super(title,author,isbn, pages);
+
+    public EBook(String title, String author, String isbn, int pages, double fileSizeMB, String format) {
+        super(title, author, isbn, pages);
         this.fileSizeMB = fileSizeMB;
         this.format = format;
     }
@@ -18,6 +19,6 @@ public class EBook extends Book {
 
     @Override
     public String toString() {
-        return super.toString() + "Format: " + this.getFormat() + ", " + "File Size: " + this.fileSizeMB;
+        return super.toString() + ", Format: " + this.getFormat() + ", " + "File Size: " + this.fileSizeMB;
     }
 }

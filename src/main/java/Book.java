@@ -45,6 +45,6 @@ public class Book extends LibraryItem implements Renewable {
 
     @Override
     public String toString() {
-        return super.toString() + "Book is written by: " + this.getAuthor() + " and has " + this.getPages() + " pages.";
+        return super.toString() + ", Book is written by: " + this.getAuthor() + " and has " + this.getPages() + " pages.";
     }
 }
