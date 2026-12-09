@@ -11,16 +11,25 @@ public class Library {
         return items.get(id);
     }
 
-    public boolean borrowItem(String id) {
-        LibraryItem item = findById(id);
-        if (item == null) return false;
-        return items.get(id).borrow();
+    public LibraryItem getById(String id) {
+        if (!items.containsKey(id)) {
+            throw new ItemNotFoundException(id);
+        }
+        return items.get(id);
     }
 
-    public boolean returnItem(String id) {
-        LibraryItem item = findById(id);
-        if (item == null) return false;
-        return items.get(id).returnItem();
+    public void borrowItem(String id) {
+        LibraryItem item = getById(id);
+        if (!item.borrow()) {
+            throw new ItemNotAvailableException(id);
+        }
+    }
+
+    public void returnItem(String id) {
+        LibraryItem item = getById(id);
+        if (!item.returnItem()) {
+            throw new ItemNotBorrowedException(id);
+        }
     }
 
     public List<LibraryItem> getAvailableItems() {

@@ -1,6 +1,30 @@
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 public class Main {
+    private static void tryBorrow(Library library, String id) {
+        try {
+            library.borrowItem(id);
+            System.out.println("Borrow " + id + ": success");
+        } catch (ItemNotFoundException | ItemNotAvailableException e) {    // multi-catch ✅
+            System.out.println("Borrow " + id + ": failed - " + e.getMessage());
+        } finally {
+            System.out.println("  (borrow attempt for " + id + " finished)");  // finally ✅
+        }
+    }
+
+    private static void tryReturn(Library library, String id) {
+        try {
+            library.returnItem(id);
+            System.out.println("Return " + id + ": success");
+        } catch (ItemNotFoundException | ItemNotBorrowedException e) {
+            System.out.println("Return " + id + ": failed - " + e.getMessage());
+        } finally {
+            System.out.println("  (return attempt for " + id + " finished)");
+        }
+    }
+
     public static void main(String[] args) {
         Library library = new Library();
 
@@ -15,26 +39,39 @@ public class Main {
         System.out.println("Library size: " + library.size());
 
         // 3. Borrow by id, twice
-        System.out.println("Borrow ISBN-1 (1st): " + library.borrowItem("ISBN-1"));
-        System.out.println("Borrow ISBN-1 (2nd): " + library.borrowItem("ISBN-1"));
+        tryBorrow(library, "ISBN-1");
+        tryBorrow(library, "ISBN-1");
 
-        // 4. Unknown id: should return false, not crash
-        System.out.println("Borrow UNKNOWN-99: " + library.borrowItem("UNKNOWN-99"));
+        // 4. Unknown id: throws Item not found exception
+        tryBorrow(library, "UNKNOWN-99");
 
         // 5. Find by id
         System.out.println("Find EISBN-1: " + library.findById("EISBN-1"));
         System.out.println("Find NOPE: " + library.findById("NOPE"));
 
         // 6. Available items while ISBN-1 is out
-        System.out.println("Available while ISBN-1 is borrowed:");
+        System.out.println("Available while ISBN-1 is borrowed: ");
         List<LibraryItem> available = library.getAvailableItems();
         for (LibraryItem item : available) {
             System.out.println("  " + item);
         }
 
         // 7. Return it and check again
-        System.out.println("Return ISBN-1: " + library.returnItem("ISBN-1"));
-        System.out.println("Return ISBN-1 again: " + library.returnItem("ISBN-1"));
-        System.out.println("Available count now: " + library.getAvailableItems().size());
+        tryReturn(library, "ISBN-1");
+        tryReturn(library, "ISBN-1");
+        tryReturn(library, "NOPE-1");
+
+        System.out.println();
+        System.out.println("--- Loading from books.csv ---");
+        Library csvLibrary = new Library();                      // fresh and empty, so the count is clear
+        int count = CatalogLoader.loadBooks(csvLibrary, "books.csv");
+        System.out.println("Loaded from CSV: " + count);
+        System.out.println("CSV library size: " + csvLibrary.size());
+
+        for (LibraryItem item : csvLibrary.getAvailableItems()) {
+            System.out.println("  " + item);
+        }
+
     }
+
 }
